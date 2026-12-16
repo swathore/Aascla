@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>AI / 3</title>
+		<link rel="stylesheet" href="assets/style.css" />
+	</head>
+	<body>
+		<header id="info">
+			<p class="title">AI / 3</p>
+			<p class="title">Mouth Circle Explosion</p>
+			<p>Claudia Riva, Asia Torreggiani</p>
+			<p>Dec 10, 2026</p>
+			<p id="statusValue">Avvio webcam...</p>
+		</header>
+		<div class="stage">
+			<div class="frame">
+				<span class="crop tl"></span>
+				<span class="crop tr"></span>
+				<span class="crop bl"></span>
+				<span class="crop br"></span>
+				<div id="sheet">
+					<div class="circle-text" id="circleText"></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Anteprima webcam in basso a sinistra come negli esercizi AI -->
+		<div id="cam">
+			<video id="video" autoplay playsinline muted></video>
+			<canvas id="overlay"></canvas>
+		</div>
+
+		<script type="module" src="script.js"></script>
+	</body>
+</html>

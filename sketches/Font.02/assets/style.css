@@ -1,0 +1,340 @@
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  padding: 8%;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.kinetic-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  animation: spatialGrid 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.v-line {
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  border-left: 1px solid #000000;
+  border-right: 1px solid #000000;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.v-line.g1      { grid-column: 2; animation: fillVEdges 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.v-line.merge-v { grid-column: 4; animation: fillVCenter 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.v-line.static  { grid-column: 6; border-right: none; }
+.v-line.g3      { grid-column: 8; }
+.v-line.g4      { grid-column: 10; animation: fillVEdges 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+.h-line {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 100%;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.h-line.top-group    { grid-row: 2; animation: fillHOuter 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.h-line.tight-group  { grid-row: 4; }
+.h-line.merge-h      { grid-row: 6; animation: fillHCenter 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.h-line.bottom-group { grid-row: 8; animation: fillHOuter 8.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+@keyframes fillVEdges {
+  0%, 10%, 100% { background-color: transparent; }
+  25%, 35%      { background-color: #000000; }
+  50%, 60%      { background-color: transparent; }
+  75%, 85%      { background-color: transparent; }
+}
+
+@keyframes fillVCenter {
+  0%, 10%, 100% { background-color: transparent; }
+  25%, 35%      { background-color: transparent; }
+  50%, 60%      { background-color: #000000; }
+  75%, 85%      { background-color: transparent; }
+}
+
+@keyframes fillHOuter {
+  0%, 10%, 100% { background-color: transparent; }
+  25%, 35%      { background-color: transparent; }
+  50%, 60%      { background-color: #000000; }
+  75%, 85%      { background-color: transparent; }
+}
+
+@keyframes fillHCenter {
+  0%, 10%, 100% { background-color: transparent; }
+  25%, 35%      { background-color: transparent; }
+  50%, 60%      { background-color: transparent; }
+  75%, 85%      { background-color: #000000; }
+}
+
+.c1 { grid-column: 1; }
+.c2 { grid-column: 3; }
+.c3 { grid-column: 5; }
+.c4 { grid-column: 7; }
+.c5 { grid-column: 9; }
+.c6 { grid-column: 11; }
+
+.r1 { grid-row: 1; }
+.r2 { grid-row: 3; }
+.r3 { grid-row: 5; }
+.r4 { grid-row: 7; }
+.r5 { grid-row: 9; }
+
+.cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  overflow: hidden;
+}
+
+.glyph {
+  color: #000000;
+  font-size: 56cqmin;
+  line-height: 1;
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-variation-settings: "wght" 400;
+  user-select: none;
+  animation-duration: 8.4s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation-iteration-count: infinite;
+}
+
+.c1.r1 .glyph, .c1.r5 .glyph { animation-name: sp-c1-r15; }
+.c2.r1 .glyph, .c2.r5 .glyph { animation-name: sp-c2-r15; }
+.c3.r1 .glyph, .c3.r5 .glyph,
+.c4.r1 .glyph, .c4.r5 .glyph { animation-name: sp-c34-r15; }
+.c5.r1 .glyph, .c5.r5 .glyph { animation-name: sp-c5-r15; }
+.c6.r1 .glyph, .c6.r5 .glyph { animation-name: sp-c6-r15; }
+
+.c1.r2 .glyph, .c1.r4 .glyph { animation-name: sp-c1-r24; }
+.c2.r2 .glyph, .c2.r4 .glyph { animation-name: sp-c2-r24; }
+.c3.r2 .glyph, .c3.r4 .glyph,
+.c4.r2 .glyph, .c4.r4 .glyph { animation-name: sp-c34-r24; }
+.c5.r2 .glyph, .c5.r4 .glyph { animation-name: sp-c5-r24; }
+.c6.r2 .glyph, .c6.r4 .glyph { animation-name: sp-c6-r24; }
+
+.c1.r3 .glyph { animation-name: sp-c1-r3; }
+.c2.r3 .glyph { animation-name: sp-c2-r3; }
+.c3.r3 .glyph, .c4.r3 .glyph { animation-name: sp-c34-r3; }
+.c5.r3 .glyph { animation-name: sp-c5-r3; }
+.c6.r3 .glyph { animation-name: sp-c6-r3; }
+
+@keyframes sp-c1-r15 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 400; }
+  50%, 60%      { font-variation-settings: "wght" 480; }
+  75%, 85%      { font-variation-settings: "wght" 900; }
+}
+@keyframes sp-c2-r15 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 415; }
+  50%, 60%      { font-variation-settings: "wght" 540; }
+  75%, 85%      { font-variation-settings: "wght" 580; }
+}
+@keyframes sp-c34-r15 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 460; }
+  50%, 60%      { font-variation-settings: "wght" 630; }
+  75%, 85%      { font-variation-settings: "wght" 470; }
+}
+@keyframes sp-c5-r15 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 415; }
+  50%, 60%      { font-variation-settings: "wght" 820; }
+  75%, 85%      { font-variation-settings: "wght" 430; }
+}
+@keyframes sp-c6-r15 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 400; }
+  50%, 60%      { font-variation-settings: "wght" 480; }
+  75%, 85%      { font-variation-settings: "wght" 430; }
+}
+
+@keyframes sp-c1-r24 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 420; }
+  50%, 60%      { font-variation-settings: "wght" 425; }
+  75%, 85%      { font-variation-settings: "wght" 580; }
+}
+@keyframes sp-c2-r24 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 460; }
+  50%, 60%      { font-variation-settings: "wght" 450; }
+  75%, 85%      { font-variation-settings: "wght" 465; }
+}
+@keyframes sp-c34-r24 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 620; }
+  50%, 60%      { font-variation-settings: "wght" 490; }
+  75%, 85%      { font-variation-settings: "wght" 425; }
+}
+@keyframes sp-c5-r24 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 460; }
+  50%, 60%      { font-variation-settings: "wght" 570; }
+  75%, 85%      { font-variation-settings: "wght" 410; }
+}
+@keyframes sp-c6-r24 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 420; }
+  50%, 60%      { font-variation-settings: "wght" 425; }
+  75%, 85%      { font-variation-settings: "wght" 410; }
+}
+
+@keyframes sp-c1-r3 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 465; }
+  50%, 60%      { font-variation-settings: "wght" 400; }
+  75%, 85%      { font-variation-settings: "wght" 470; }
+}
+@keyframes sp-c2-r3 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 560; }
+  50%, 60%      { font-variation-settings: "wght" 410; }
+  75%, 85%      { font-variation-settings: "wght" 425; }
+}
+@keyframes sp-c34-r3 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 900; }
+  50%, 60%      { font-variation-settings: "wght" 430; }
+  75%, 85%      { font-variation-settings: "wght" 410; }
+}
+@keyframes sp-c5-r3 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 560; }
+  50%, 60%      { font-variation-settings: "wght" 465; }
+  75%, 85%      { font-variation-settings: "wght" 400; }
+}
+@keyframes sp-c6-r3 {
+  0%, 10%, 100% { font-variation-settings: "wght" 400; }
+  25%, 35%      { font-variation-settings: "wght" 465; }
+  50%, 60%      { font-variation-settings: "wght" 400; }
+  75%, 85%      { font-variation-settings: "wght" 400; }
+}
+
+@keyframes spatialGrid {
+  0%, 10%, 100% {
+    grid-template-columns: 1fr 6px 1fr 10px 1fr 1px 1fr 6px 1fr 6px 1fr;
+    grid-template-rows: 1fr 6px 1fr 6px 1fr 10px 1fr 6px 1fr;
+  }
+  25%, 35% {
+    grid-template-columns: 0.42fr 18px 0.85fr 4px 2.35fr 1px 2.35fr 4px 0.85fr 18px 0.42fr;
+    grid-template-rows: 0.42fr 4px 1.15fr 14px 2.65fr 14px 1.15fr 4px 0.42fr;
+  }
+  50%, 60% {
+    grid-template-columns: 0.45fr 4px 0.75fr 24px 1.25fr 1px 1.25fr 8px 2.55fr 4px 0.45fr;
+    grid-template-rows: 2.2fr 20px 0.85fr 4px 0.42fr 4px 0.85fr 20px 2.2fr;
+  }
+  75%, 85% {
+    grid-template-columns: 2.8fr 22px 1.25fr 4px 0.7fr 1px 0.7fr 4px 0.45fr 12px 0.45fr;
+    grid-template-rows: 2.55fr 16px 0.95fr 4px 0.45fr 22px 0.95fr 4px 2.55fr;
+  }
+}
