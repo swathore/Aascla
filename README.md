@@ -1,5 +1,6 @@
 # Aascla - Design dei Servizi
-Claudia Riva, Asia Torreggiani
+di Claudia Riva, Asia Torreggiani
+
 
 Device.01
 
